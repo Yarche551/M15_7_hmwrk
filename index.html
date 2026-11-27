@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Рассчитайте суточные ориентиры по калорийности, белкам, жирам, углеводам и воде." />
+    <meta name="theme-color" content="#f7f8f2" />
+    <title>Калькулятор питания</title>
+    <link rel="icon" href="data:," />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="site-name" href="#" aria-label="Питание — в начало страницы">
+          <span class="brand-mark" aria-hidden="true"></span>Питание
+        </a>
+        <nav aria-label="Навигация по странице">
+          <a href="#guide">Инструкция</a>
+          <a href="#calculator">Калькулятор</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <h1 id="page-title">Калькулятор<br />питания</h1>
+          <p>Рассчитайте суточные ориентиры по калориям, белкам, жирам, углеводам и воде с учётом ваших параметров, цели и физической активности.</p>
+          <a class="button button-primary" href="#calculator">Перейти к расчёту <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-diagram" aria-hidden="true">
+          <div class="hero-ring"><span>КБЖУ</span><small>на день</small></div>
+          <span class="orbit-tag tag-protein">Белки</span>
+          <span class="orbit-tag tag-fat">Жиры</span>
+          <span class="orbit-tag tag-carbs">Углеводы</span>
+          <span class="orbit-tag tag-water">Вода</span>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <aside id="guide" class="guide panel" aria-labelledby="guide-title">
+          <h2 id="guide-title">Как пользоваться калькулятором</h2>
+          <ol class="steps">
+            <li><strong>Введите свои параметры</strong><p>Укажите возраст, текущий вес и процент жира или известный чистый вес.</p></li>
+            <li><strong>Выберите цель и уровень активности</strong><p>Оцените, сколько вы двигаетесь в течение обычного дня.</p></li>
+            <li><strong>Добавьте тренировки</strong><p>Укажите тип, длительность и сколько раз в неделю вы занимаетесь.</p></li>
+            <li><strong>Нажмите «Рассчитать»</strong><p>Получите суточные ориентиры и посмотрите, как они получились.</p></li>
+          </ol>
+          <p class="guide-note">Расчёт помогает начать работу по программе и не является медицинским назначением.</p>
+        </aside>
+
+        <div class="calculator-column" id="calculator">
+          <form id="nutrition-form" class="panel calculator" novalidate aria-label="Калькулятор питания">
+            <section class="form-section" aria-labelledby="profile-title">
+              <h2 id="profile-title">Исходные данные</h2>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="age">Возраст, лет</label>
+                  <input id="age" name="age" inputmode="numeric" placeholder="Например, 27" required aria-describedby="age-hint age-error" />
+                  <small id="age-hint">От 18 до 70 лет</small>
+                  <span class="field-error" id="age-error" hidden></span>
+                </div>
+                <div class="field">
+                  <label for="weight">Текущий вес, кг</label>
+                  <input id="weight" name="weight" inputmode="decimal" placeholder="Например, 70" required aria-describedby="weight-hint weight-error" />
+                  <small id="weight-hint">Общий вес тела, от 40 до 200 кг</small>
+                  <span class="field-error" id="weight-error" hidden></span>
+                </div>
+              </div>
+              <fieldset class="composition">
+                <legend>Данные о составе тела</legend>
+                <div class="choices choices-inline">
+                  <label class="choice"><input type="radio" name="compositionMode" value="bodyFat" checked /><span>Знаю процент жира</span></label>
+                  <label class="choice"><input type="radio" name="compositionMode" value="leanMass" /><span>Знаю чистый вес</span></label>
+                </div>
+                <div class="field" id="bodyFat-field">
+                  <label for="bodyFat">Процент жира, %</label>
+                  <input id="bodyFat" name="bodyFat" inputmode="decimal" placeholder="Например, 25" required aria-describedby="bodyFat-hint bodyFat-error" />
+                  <small id="bodyFat-hint">Доля жировой массы тела. Возьмите значение из отчёта о составе тела. Допустимо от 5 до 60%.</small>
+                  <span class="field-error" id="bodyFat-error" hidden></span>
+                </div>
+                <div class="field" id="leanMass-field" hidden>
+                  <label for="leanMass">Чистый вес, кг</label>
+                  <input id="leanMass" name="leanMass" inputmode="decimal" placeholder="Например, 52,5" required disabled aria-describedby="leanMass-hint leanMass-error" />
+                  <small id="leanMass-hint">Вес тела без жировой массы. Возьмите значение из InBody или другого исследования состава тела. Допустимо от 25 до 150 кг и не больше общего веса.</small>
+                  <span class="field-error" id="leanMass-error" hidden></span>
+                </div>
+              </fieldset>
+            </section>
+
+            <fieldset class="form-section group-section">
+              <legend><span class="section-title">Цель</span></legend>
+              <div class="choices choices-three" id="goal-options"></div>
+              <span class="field-error" id="goal-error" hidden></span>
+            </fieldset>
+
+            <fieldset class="form-section group-section">
+              <legend><span class="section-title">Повседневная активность</span></legend>
+              <p class="section-hint">Оцените обычное движение за день. Тренировки укажите отдельно в следующем блоке.</p>
+              <div class="choices choices-three" id="daily-activity-options"></div>
+              <span class="field-error" id="dailyActivity-error" hidden></span>
+            </fieldset>
+
+            <section class="form-section" aria-labelledby="workouts-title">
+              <h2 id="workouts-title">Тренировки</h2>
+              <p class="section-hint">Укажите от одной до трёх регулярных активностей, включая ходьбу, если она входит в ваш график тренировок.</p>
+              <div id="workouts"></div>
+              <button class="button button-secondary" id="add-workout" type="button"><span aria-hidden="true">+</span> Добавить активность</button>
+              <p class="field-error" id="workouts-error" hidden></p>
+            </section>
+
+            <div class="form-actions">
+              <p class="form-error" id="calculation-error" role="alert" hidden></p>
+              <button class="button button-primary calculate-button" type="submit">Рассчитать <span aria-hidden="true">→</span></button>
+            </div>
+          </form>
+
+          <section id="results" class="panel results" aria-labelledby="results-title" tabindex="-1" hidden>
+            <h2 id="results-title">Ваши ориентиры на день</h2>
+            <dl class="metrics">
+              <div class="metric metric-calories"><dt>Калорийность</dt><dd><strong data-result="calories"></strong> <span>ккал/день</span></dd></div>
+              <div class="metric"><dt>Белки</dt><dd><strong data-result="protein"></strong> <span>г/день</span></dd></div>
+              <div class="metric"><dt>Жиры</dt><dd><strong data-result="fat"></strong> <span>г/день</span></dd></div>
+              <div class="metric"><dt>Углеводы</dt><dd><strong data-result="carbs"></strong> <span>г/день</span></dd></div>
+              <div class="metric metric-water"><dt>Вода</dt><dd><strong data-result="water"></strong> <span>л/день</span></dd></div>
+            </dl>
+            <details class="breakdown">
+              <summary>Как получился результат</summary>
+              <dl>
+                <div><dt>Чистый вес</dt><dd data-result="leanMass"></dd></div>
+                <div><dt>Базовый обмен (BMR)</dt><dd data-result="bmr"></dd></div>
+                <div><dt>BMR с учётом возраста</dt><dd data-result="adjustedBmr"></dd></div>
+                <div><dt>Расход с повседневной активностью</dt><dd data-result="baseCalories"></dd></div>
+                <div><dt>Средний расход на тренировки</dt><dd data-result="dailyWorkoutCalories"></dd></div>
+                <div><dt>Итоговый расход (TDEE)</dt><dd data-result="tdee"></dd></div>
+                <div><dt>Корректировка по цели</dt><dd data-result="goal"></dd></div>
+              </dl>
+            </details>
+            <p class="result-note">Расчёт — стартовый ориентир для работы по программе. Фактическая динамика веса и самочувствие важнее любой формулы, поэтому значения могут корректироваться в процессе.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
