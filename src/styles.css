@@ -160,12 +160,11 @@ nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 }
 
 .calculator { padding: 28px 31px; }
-.form-section + .form-section { margin-top: 27px; }
-section.form-section:not(:first-child) { border-top: 1px solid var(--border); padding-top: 22px; }
+.form-section + .form-section { margin-top: 22px; }
 fieldset { min-inline-size: 0; border: 0; padding: 0; }
+.form-section:has(+ .form-section) { border-bottom: 1px solid var(--border); padding-bottom: 22px; }
 legend { max-width: 100%; padding: 0; font-weight: 700; }
-.group-section { position: relative; width: 100%; padding-top: 12px; }
-.group-section::before { content: ""; position: absolute; inset: -13px 0 auto; border-top: 1px solid var(--border); }
+.group-section { padding-top: 12px; }
 .section-hint { margin: 7px 0 15px; color: var(--muted); font-size: .94rem; line-height: 1.5; }
 .group-section .section-hint { margin-top: 0; }
 .field-grid, .workout-fields, .choices { display: grid; gap: 12px; }
@@ -229,9 +228,9 @@ input::placeholder { color: #65776c; opacity: 1; }
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.form-actions { margin-top: 23px; }
-.form-error { margin-bottom: 10px; padding: 12px; border-radius: 9px; background: #fff1ef; }
-.calculate-button { width: 100%; }
+.form-error { margin-top: 23px; padding: 12px; border-radius: 9px; background: #fff1ef; }
+.calculate-button { width: 100%; margin-top: 23px; }
+.form-error:not([hidden]) + .calculate-button { margin-top: 10px; }
 
 .results { margin-top: 18px; padding: 26px 31px; }
 .metrics { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px; margin-top: 16px; }
@@ -245,16 +244,17 @@ input::placeholder { color: #65776c; opacity: 1; }
 .metric dd span { font-size: .8rem; }
 .breakdown { margin-block: 16px; border: 1px solid var(--border); border-radius: 11px; padding: 11px 13px; }
 .breakdown summary { cursor: pointer; font-weight: 700; }
-.breakdown dl { margin-top: 9px; }
-.breakdown dl div {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px 12px;
+.breakdown dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  margin-top: 9px;
+}
+.breakdown dt, .breakdown dd {
   border-top: 1px solid var(--border);
   padding-block: 7px;
   font-size: .88rem;
 }
+.breakdown dt { padding-right: 12px; }
 .breakdown dd { text-align: right; font-weight: 650; }
 
 @media (max-width: 900px) {
@@ -287,6 +287,4 @@ input::placeholder { color: #65776c; opacity: 1; }
   .choices-three { grid-template-columns: minmax(0, 1fr); gap: 7px; }
   .workout-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .workout-fields .field:first-child { grid-column: 1 / -1; }
-  .breakdown dl div { flex-wrap: wrap; }
-  .breakdown dd { text-align: left; }
 }

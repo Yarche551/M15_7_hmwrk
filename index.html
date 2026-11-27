@@ -24,11 +24,11 @@
 
     <main class="page">
       <section class="hero" aria-labelledby="page-title">
-        <div class="hero-copy">
+        <header>
           <h1 id="page-title">Калькулятор<br />питания</h1>
           <p>Рассчитайте суточные ориентиры по калориям, белкам, жирам, углеводам и воде с учётом ваших параметров, цели и физической активности.</p>
           <a class="button button-primary" href="#calculator">Перейти к расчёту <span aria-hidden="true">↓</span></a>
-        </div>
+        </header>
         <div class="hero-diagram" aria-hidden="true">
           <div class="hero-ring"><span>КБЖУ</span><small>на день</small></div>
           <span class="orbit-tag tag-protein">Белки</span>
@@ -50,7 +50,7 @@
           <p class="guide-note">Расчёт помогает начать работу по программе и не является медицинским назначением.</p>
         </aside>
 
-        <div class="calculator-column" id="calculator">
+        <section id="calculator" aria-label="Расчёт питания">
           <form id="nutrition-form" class="panel calculator" novalidate aria-label="Калькулятор питания">
             <section class="form-section" aria-labelledby="profile-title">
               <h2 id="profile-title">Исходные данные</h2>
@@ -110,10 +110,8 @@
               <p class="field-error" id="workouts-error" hidden></p>
             </section>
 
-            <div class="form-actions">
-              <p class="form-error" id="calculation-error" role="alert" hidden></p>
-              <button class="button button-primary calculate-button" type="submit">Рассчитать <span aria-hidden="true">→</span></button>
-            </div>
+            <p class="form-error" id="calculation-error" role="alert" hidden></p>
+            <button class="button button-primary calculate-button" type="submit">Рассчитать <span aria-hidden="true">→</span></button>
           </form>
 
           <section id="results" class="panel results" aria-labelledby="results-title" tabindex="-1" hidden>
@@ -128,18 +126,18 @@
             <details class="breakdown">
               <summary>Как получился результат</summary>
               <dl>
-                <div><dt>Чистый вес</dt><dd data-result="leanMass"></dd></div>
-                <div><dt>Базовый обмен (BMR)</dt><dd data-result="bmr"></dd></div>
-                <div><dt>BMR с учётом возраста</dt><dd data-result="adjustedBmr"></dd></div>
-                <div><dt>Расход с повседневной активностью</dt><dd data-result="baseCalories"></dd></div>
-                <div><dt>Средний расход на тренировки</dt><dd data-result="dailyWorkoutCalories"></dd></div>
-                <div><dt>Итоговый расход (TDEE)</dt><dd data-result="tdee"></dd></div>
-                <div><dt>Корректировка по цели</dt><dd data-result="goal"></dd></div>
+                <dt>Чистый вес</dt><dd data-result="leanMass"></dd>
+                <dt>Базовый обмен (BMR)</dt><dd data-result="bmr"></dd>
+                <dt>BMR с учётом возраста</dt><dd data-result="adjustedBmr"></dd>
+                <dt>Расход с повседневной активностью</dt><dd data-result="baseCalories"></dd>
+                <dt>Средний расход на тренировки</dt><dd data-result="dailyWorkoutCalories"></dd>
+                <dt>Итоговый расход (TDEE)</dt><dd data-result="tdee"></dd>
+                <dt>Корректировка по цели</dt><dd data-result="goal"></dd>
               </dl>
             </details>
             <p class="result-note">Расчёт — стартовый ориентир для работы по программе. Фактическая динамика веса и самочувствие важнее любой формулы, поэтому значения могут корректироваться в процессе.</p>
           </section>
-        </div>
+        </section>
       </div>
     </main>
   </body>
